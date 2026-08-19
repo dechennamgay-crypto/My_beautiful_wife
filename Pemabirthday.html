@@ -1,0 +1,247 @@
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#140d2d" />
+  <title>Happy Birthday, Pema Zangmo!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap');
+    :root {
+      --night: #100a24;
+      --purple: #8458ff;
+      --pink: #ff75b5;
+      --gold: #ffd36e;
+      --white: #fff9ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(132, 88, 255, .28), transparent 28rem),
+        radial-gradient(circle at 85% 12%, rgba(255, 117, 181, .2), transparent 25rem),
+        var(--night);
+      font-family: "DM Sans", sans-serif;
+    }
+    .stars, .stars::before, .stars::after {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.85) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,211,110,.65) 0 1px, transparent 1.5px);
+      background-size: 120px 120px, 190px 190px;
+      background-position: 10px 24px, 55px 80px;
+      opacity: .42;
+    }
+    .stars::before {
+      animation: drift 30s linear infinite;
+      opacity: .2;
+      transform: scale(1.2);
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: auto;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      color: rgba(255,255,255,.72);
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .logo { color: var(--gold); font-weight: 700; }
+    .date { opacity: .7; }
+    main {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(32px, 7vw, 92px);
+      align-items: center;
+      min-height: calc(100vh - 92px);
+      padding: 40px 0 80px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      color: var(--gold);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+    h1 {
+      max-width: 650px;
+      margin: 18px 0 20px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3.6rem, 8.5vw, 7.5rem);
+      line-height: .92;
+      letter-spacing: -.065em;
+    }
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(100deg, var(--pink), #ffc1de 60%, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .intro {
+      max-width: 530px;
+      color: rgba(255,249,255,.73);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 21px;
+      color: var(--night);
+      background: linear-gradient(100deg, var(--gold), #ffac9d);
+      box-shadow: 0 12px 30px rgba(255, 179, 120, .2);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: transform .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(255, 179, 120, .32); }
+    button.secondary {
+      color: var(--white);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: none;
+    }
+    .card {
+      position: relative;
+      padding: clamp(28px, 5vw, 52px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(255,255,255,.15), rgba(255,255,255,.045));
+      box-shadow: 0 30px 90px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.16);
+      backdrop-filter: blur(16px);
+      transform: rotate(2deg);
+      animation: float 5s ease-in-out infinite;
+    }
+    .card::before {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      top: -48px;
+      right: -40px;
+      border-radius: 50%;
+      background: var(--pink);
+      filter: blur(50px);
+      opacity: .3;
+      content: "";
+    }
+    .card h2 { margin: 0 0 26px; font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    .card p { color: rgba(255,249,255,.82); line-height: 1.8; }
+    .signature { margin-top: 30px; color: var(--gold) !important; font-family: "Playfair Display", serif; font-size: 1.4rem; }
+    .cake { margin-bottom: 18px; font-size: 4rem; filter: drop-shadow(0 10px 20px rgba(255,211,110,.2)); }
+    .orb {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: rise 5s ease-in forwards;
+    }
+    #message {
+      min-height: 28px;
+      margin-top: 18px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    footer { padding: 25px 0 35px; color: rgba(255,255,255,.4); text-align: center; font-size: .82rem; }
+    @keyframes float { 0%, 100% { transform: rotate(2deg) translateY(0); } 50% { transform: rotate(-1deg) translateY(-12px); } }
+    @keyframes drift { to { transform: translate(80px, 50px) scale(1.2); } }
+    @keyframes rise { 0% { opacity: 1; transform: translate(0, 0) scale(.5); } 100% { opacity: 0; transform: translate(var(--x), -110vh) scale(1.3) rotate(360deg); } }
+    @media (max-width: 760px) {
+      nav { padding-top: 20px; }
+      .date { display: none; }
+      main { grid-template-columns: 1fr; padding-top: 46px; }
+      .card { transform: rotate(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="wrap">
+    <nav><div class="logo">A little celebration ✦</div><div class="date">Made with love · 2026</div></nav>
+    <main>
+      <section>
+        <div class="eyebrow">Today is all about you</div>
+        <h1>Happy Birthday,<span>Pema Zangmo!</span></h1>
+        <p class="intro">A beautiful day for a beautiful soul. May this new chapter bring you endless smiles, brave dreams, peaceful moments, and every happiness your heart can hold.</p>
+        <div class="actions">
+          <button id="wishBtn">Make a wish ✨</button>
+          <button class="secondary" id="musicBtn">Play celebration ♫</button>
+        </div>
+        <div id="message"></div>
+      </section>
+      <aside class="card">
+        <div class="cake">🎂</div>
+        <h2>For someone truly special</h2>
+        <p>Dear Pema Zangmo,</p>
+        <p>May your birthday be as warm as your smile and as wonderful as the kindness you share with everyone around you. Keep shining, keep laughing, and keep being wonderfully you.</p>
+        <p>Here’s to more adventures, unforgettable memories, and dreams coming true.</p>
+        <p class="signature">With warmest wishes ♥</p>
+      </aside>
+    </main>
+    <footer>One more trip around the sun, and you’re glowing brighter than ever.</footer>
+  </div>
+  <script>
+    const wishBtn = document.querySelector("#wishBtn");
+    const message = document.querySelector("#message");
+    const musicBtn = document.querySelector("#musicBtn");
+    let audioContext;
+    function celebrate() {
+      message.textContent = "Your wish is on its way to the stars ✨";
+      for (let i = 0; i < 24; i++) {
+        const orb = document.createElement("i");
+        orb.className = "orb";
+        orb.style.left = `${45 + (Math.random() * 10 - 5)}%`;
+        orb.style.top = `${55 + (Math.random() * 10 - 5)}%`;
+        orb.style.background = ["#ffd36e", "#ff75b5", "#a98aff", "#ffffff"][i % 4];
+        orb.style.setProperty("--x", `${Math.random() * 260 - 130}px`);
+        orb.style.animationDelay = `${Math.random() * .8}s`;
+        document.body.appendChild(orb);
+        setTimeout(() => orb.remove(), 6000);
+      }
+    }
+    function chime() {
+      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99].forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.frequency.value = frequency;
+        oscillator.type = "sine";
+        gain.gain.setValueAtTime(.0001, audioContext.currentTime + index * .13);
+        gain.gain.exponentialRampToValueAtTime(.12, audioContext.currentTime + index * .13 + .02);
+        gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + index * .13 + .6);
+        oscillator.connect(gain).connect(audioContext.destination);
+        oscillator.start(audioContext.currentTime + index * .13);
+        oscillator.stop(audioContext.currentTime + index * .13 + .65);
+      });
+      musicBtn.textContent = "Celebration played ✓";
+    }
+    wishBtn.addEventListener("click", celebrate);
+    musicBtn.addEventListener("click", chime);
+  </script>
+</body>
+</html>
+
